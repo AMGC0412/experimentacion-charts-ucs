@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+work/
+*.npz
+*.parquet
+*.mp3
+*.ssc
+!ssc_generados/*.ssc
