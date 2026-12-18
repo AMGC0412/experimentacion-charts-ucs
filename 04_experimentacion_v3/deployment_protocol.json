@@ -1,0 +1,20 @@
+{
+  "scope": "Deployment only; not a new externally evaluated result",
+  "fixed_before_outer_results": true,
+  "conditions": [
+    "audio",
+    "multimodal"
+  ],
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "architecture": "Mode of the five architectures selected by inner audio validation; tie favors beat_tcn",
+  "epochs": "Rounded median best epoch across all 15 inner-validation training runs for the chosen architecture, condition and stage; at least 1",
+  "learning_rate": "At epoch e, median optimizer learning rate used at epoch e in the matching inner runs; use last rate for shorter runs. First epoch uses protocol initial rate.",
+  "calibration": "Median selected onset and hold thresholds across inner folds, modal selected decoder; tie favors joint_map",
+  "training": "All 108 songs and all eligible chart windows; same losses, optimizer settings, clipping and scheduled sampling as comparison; no validation or test-based stopping",
+  "selection": "Keep fixed-epoch final weights; no best-on-training selection",
+  "resume": "Save optimizer, scaler, RNG and history at every complete epoch"
+}

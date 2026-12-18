@@ -1,0 +1,96 @@
+{
+  "version": "ucs-v3-multiresolution-two-stage",
+  "study": "Retrospective redesign after observing v2. Same artist-grouped outer folds; no independent confirmatory claim.",
+  "population": "108 songs, 537 pump-single charts, 53 artist groups, unchanged from v2",
+  "selection": "All checkpoint, threshold and hold-threshold selection uses inner validation only. All outer folds are reported regardless of result.",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "conditions": [
+    "audio",
+    "multimodal",
+    "rhythm_only"
+  ],
+  "sample_rate": 22050,
+  "hop": 220,
+  "fft_windows": [
+    512,
+    1024,
+    2048
+  ],
+  "mel_bands": 80,
+  "audio_features": "Three log-mel resolutions, RMS and spectral-flux features; audio-derived beat phase, local tempo and relative position. No SSC tempo or reference note density enters generation.",
+  "core_window": 768,
+  "context_halo": 768,
+  "batch_size": 32,
+  "placement_architecture": "Within-block acoustic convolution followed by a beat-scale dilated temporal network; 48 predictions per beat-sized block. 16 target beats with 16 context beats on either side, 48 beats total. Output retains the original 48 subdivisions per beat.",
+  "placement_epochs": 64,
+  "minimum_epochs": 16,
+  "patience": 12,
+  "learning_rate": 0.0006,
+  "weight_decay": 0.001,
+  "epoch_coverage": "Every nonoverlapping chart window of every training chart, reshuffled each epoch; no fixed 2048-window subsample.",
+  "placement_target_sigma_seconds": 0.012,
+  "placement_checkpoint_metric": "Macro-song validation time-only F1 at 50ms, with one threshold selected across the whole inner validation population; exact-grid AP and validation BCE also reported",
+  "placement_loss": "Unweighted BCE on Gaussian-softened onset targets plus 0.1 beat-block density consistency; all invalid slots masked",
+  "selector_epochs": 64,
+  "selector_sequence": 96,
+  "selector_batch": 64,
+  "selector": "Two-layer conditional GRU over previous panel-pattern tokens, current acoustic and pose context, beat/time gaps and difficulty. Scheduled sampling ramps from 0 to 0.3. Autoregressive generation has no reference steps.",
+  "selector_checkpoint_metric": "Validation teacher-forced joint-pattern cross entropy; free-running final metrics reported separately",
+  "event_thresholds": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+  ],
+  "hold_thresholds": [
+    0.5,
+    0.7,
+    0.9
+  ],
+  "nms_seconds": 0.06,
+  "maximum_simultaneous_contacts": 2,
+  "maximum_hold_seconds": 8.0,
+  "primary_metric": "Macro-song onset-plus-panel F1 at 50ms, same definition as v2",
+  "additional_metrics": [
+    "time-only F1 at 50/25ms",
+    "panel F1 at 25ms",
+    "hold-head F1",
+    "hold duration error with match count",
+    "density ratio",
+    "precision",
+    "recall",
+    "exact joint-pattern accuracy under oracle timings, diagnostic only"
+  ],
+  "inference_controls": [
+    "audio_zero",
+    "audio_shifted_8_beats",
+    "audio_exchanged_other_test_song",
+    "pose_zero"
+  ],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_unit": "paired artist clusters; charts averaged within song; seeds ensembled before scoring",
+  "references": [
+    "https://arxiv.org/abs/1703.06891",
+    "https://arxiv.org/html/2507.01644v1",
+    "https://arxiv.org/abs/2311.13687"
+  ],
+  "implementation": "An original multiresolution temporal-convolution placement model plus recurrent step selector, informed by the cited work; not a claimed reproduction of DDCL or its metrics.",
+  "decoder_selection": "On inner validation, shortlist the three onset thresholds with highest macro-song time-only F1; then choose the threshold/hold-threshold pair with highest free-running macro-song onset-plus-panel F1 among these nine candidates. No outer test tuning.",
+  "source_cache": "Training-normalized feature arrays cached on GPU once per fold; all windows retained. Cache equivalence checked against uncached batches."
+}

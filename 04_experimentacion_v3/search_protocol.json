@@ -1,0 +1,24 @@
+{
+  "status": "Fixed before any v3 outer-test evaluation",
+  "purpose": "Compare a beat-scale temporal model with a hybrid adding a local acoustic onset branch; select using inner validation only.",
+  "base_protocol_sha256": "a7774a60c0c10c3ee0eb2e435a83c7e9481e333d757c966650e712b9bc3d1f9f",
+  "candidates": [
+    "beat_tcn",
+    "hybrid_local_beat_tcn"
+  ],
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "conditions": [
+    "audio",
+    "multimodal",
+    "rhythm_only"
+  ],
+  "outer_folds": 5,
+  "training": "Both placement candidates use complete epoch coverage, same stopping rule and optimizer budget. Selector is trained once per fold/condition/seed and reused; it is independent of the placement candidate.",
+  "calibration": "For each candidate, shortlist three global thresholds by inner-validation macro-song time F1. Evaluate free-running panel F1 for these thresholds and three hold thresholds. Select candidate and threshold pair by inner-validation macro-song panel F1.",
+  "comparisons": "Final selected pipeline versus v2, rhythm-only training baseline, and audio/pose perturbation controls. Also report candidate-specific validation curves and selection frequencies.",
+  "limitations": "Retrospective development after v2; original corpus is not a pristine confirmatory test. A completed beat-only fold-0 inner-validation pilot informed adding the local acoustic branch; no outer predictions were used."
+}

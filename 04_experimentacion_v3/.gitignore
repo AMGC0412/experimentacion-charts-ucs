@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/
+models/
+candidates/
+results/
+outputs/
+tmp/
+*.pt
+*.npz
+*.ssc

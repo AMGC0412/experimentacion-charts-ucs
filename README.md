@@ -1,5 +1,12 @@
 # Generación de charts de Pump It Up con condicionamiento audio–coreografía
 
+> **Versión vigente de la experimentación (v3, diciembre de 2026):** el paquete reproducible actualizado está en [`04_experimentacion_v3/`](04_experimentacion_v3/README.md). Incluye las fuentes, protocolos, cuaderno de limpieza/EDA, descargador y verificador del conjunto procesado, y la guía de ejecución. El corpus no se publica aquí.
+>
+> Esta fase evaluó 108 canciones, 537 charts y 53 grupos de artista con cinco particiones externas agrupadas por artista. El F1 macro de cabeza y panel a 50 ms fue 0.1706 con audio, 0.1690 con audio y pose 2D, y 0.1406 con pulso y dificultad. La diferencia multimodal–audio fue −0.0016 (IC descriptivo del 95 % [−0.0047, 0.0022]); no se demostró mejora al añadir pose. Es una evaluación retrospectiva, no una prueba confirmatoria independiente.
+>
+> Los apartados históricos de este README describen experimentos anteriores y se conservan como registro de desarrollo.
+
+
 Código experimental completo, desde la primera etapa (adquisición del corpus)
 hasta la última (generador neuronal por posición sobre 75 canciones), de la
 experimentación de la tesis sobre generación de charts de Pump It Up a partir
@@ -163,3 +170,4 @@ entrenamiento completo (15 corridas) cabe en CPU en menos de una hora.
 
 MIT (ver `LICENSE`). El corpus y los charts originales no se redistribuyen;
 este repositorio contiene solo código propio y resultados agregados.
+

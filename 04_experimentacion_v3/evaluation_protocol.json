@@ -1,0 +1,14 @@
+{
+  "status": "Fixed before any v3 outer-test prediction",
+  "search_protocol_sha256": "fec91504faff5fe650ee1c6a41625f3d91763cd25c0cf6f85907fe995e9bcf8d",
+  "matched_architecture": "Select the placement architecture using audio inner-validation free-running panel F1, then use that same architecture for audio, multimodal and rhythm-only in the fold. This controls parameter capacity. Each condition calibrates its own thresholds on its inner validation.",
+  "training_budget": "Both placement candidates use the same maximum epochs and stopping rule. Learned weights differ between separately trained conditions; this is a pipeline comparison, not a causal fixed-weight intervention.",
+  "controls": "Perturbation controls retain the unperturbed selected model, architecture and thresholds.",
+  "primary": "Same head-plus-panel F1 at 50ms as v2; timing-only and conditional/oracle diagnostics remain separately labelled.",
+  "decoder_candidates": [
+    "joint_map",
+    "expected_set_f1"
+  ],
+  "decoder_selection": "Inner-validation selection only, jointly with onset and hold thresholds. Expected-set-F1 maximizes the posterior mean of 2*intersection/(predicted cardinality+true cardinality) over the 15 training patterns and the same valid actions. It can trade precision and density for recall; report precision, recall and density alongside the unchanged primary metric. Chosen decoder remains fixed for perturbation controls.",
+  "extension_reason": "Recorded before any outer-test evaluation. Inner-validation MAP results expose uncertainty about panel identity; compare a metric-aligned posterior decision with MAP. No training labels, checkpoints, splits or outer truths are changed."
+}
